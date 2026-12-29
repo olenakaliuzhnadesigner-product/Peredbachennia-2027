@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Передбачення на 2027</title>
+<meta name="claude:search" content="Святкова гра-адвент-календар із 30 віконцями: гравчиня називає число, ведуча відкриває віконце, і вискакує золота медаль з дизайнерським передбаченням на 2027 рік із чорним гумором та картинкою. Тло — затишна вечірня кімната з ялинкою, золоті дверцята ліворуч, конфеті й стрічками. Схоже на адвент-календар, колесо фортуни або печиво з передбаченнями.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1f1226;--bg2:#08684c;--gold:#f6c453;--gold2:#c98a12;--pink:#ff7eb6;--ink:#fff8ef;--mute:#eadbe6;--rib:#0a7a58;--dk:#05301f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:linear-gradient(90deg,#140a1acc 0%,#140a1a99 45%,#140a1a00 66%),url(bg.jpg) right center/cover fixed no-repeat,var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:Unbounded,Manrope,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:clamp(24px,4vw,48px) max(4vw,16px) 8px;max-width:min(760px,60vw);margin:0;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,4vw,48px);text-shadow:0 2px 18px #0008;font-weight:800;color:var(--gold)}
+header p{margin:10px 0 0;color:var(--mute);max-width:56ch}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.count{font-family:Unbounded,sans-serif;font-size:15px;color:var(--mute)}
+.count b{color:var(--gold);font-size:22px}
+.ghost{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #ffffff55;background:transparent;color:var(--ink)}
+.ghost:hover{border-color:var(--gold);color:var(--gold)}
+</style>
+<header>
+  <div>
+    <h1>Передбачення на 2027</h1>
+    <p>Гостя називає число від 1 до 30. Відкривай віконце й зачитуй, що їй приготував всесвіт. Медалі перемішані, тож номер нічого не підкаже.</p>
+  </div>
+  <div class="bar">
+    <span class="count"><b id="opened">0</b> / 30 відкрито</span>
+    <button class="ghost" id="reset" type="button">Перемішати знову</button>
+  </div>
+</header>
+
+<style>
+main{max-width:min(760px,60vw);margin:0;padding:16px max(4vw,16px) 48px}
+@media(max-width:900px){header,main{max-width:none}body{background:linear-gradient(#140a1ad9,#140a1ad9),url(bg.jpg) 80% center/cover fixed no-repeat,var(--bg)}}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.2vw,14px)}
+@media(max-width:520px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.door{position:relative;aspect-ratio:1/1.12;border:0;border-radius:18px;padding:0;color:var(--dk);background:linear-gradient(150deg,#ffe29a,var(--gold) 45%,var(--gold2));box-shadow:0 10px 0 -2px #00000040,inset 0 2px 0 #fff8,inset 0 -6px 0 #0000001f;transition:transform .2s}
+.door:hover{transform:translateY(-4px) rotate(-1deg)}
+.door::before,.door::after{content:"";position:absolute;background:var(--rib);opacity:.95}
+.door::before{left:50%;top:0;bottom:0;width:12%;transform:translateX(-50%)}
+.door::after{top:50%;left:0;right:0;height:11%;transform:translateY(-50%)}
+.door span{position:relative;z-index:1;display:grid;place-items:center;width:52%;aspect-ratio:1;margin:auto;border-radius:50%;background:#fff6e0;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(15px,2vw,24px);box-shadow:0 3px 0 #0000002a}
+.door.open{background:#1a0d22b3;box-shadow:inset 0 0 0 2px #ffffff26;color:var(--ink)}
+.door.open::before,.door.open::after{display:none}
+.door.open span{background:none;box-shadow:none;width:auto;font-size:clamp(24px,3.4vw,38px);font-family:inherit}
+.door.open small{position:absolute;left:8px;top:6px;font:700 13px Unbounded,sans-serif;color:var(--gold)}
+.door.open em{display:none;position:absolute;left:6px;right:6px;bottom:8px;font-style:normal;font-size:13px;line-height:1.2;color:var(--mute);text-align:center}
+.note{margin-top:24px;color:var(--mute);font-size:14px}
+</style>
+<main>
+  <div class="grid" id="grid"></div>
+  <p class="note">Підказка для ведучої: показуй сторінку через демонстрацію екрана. Відкриті віконця запам’ятовуються в цьому браузері.</p>
+</main>
+
+<style>
+.modal{position:fixed;inset:0;display:none;place-items:center;padding:16px;background:#0d0612cc;z-index:10}
+.modal.on{display:grid}
+.card{position:relative;width:min(440px,100%);text-align:center;padding:28px 24px 24px;border-radius:28px;background:linear-gradient(180deg,#0c7656,#04412f);box-shadow:0 30px 80px #0009,inset 0 0 0 2px #ffffff1c;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+.medal{position:relative;width:200px;height:250px;margin:0 auto 6px}
+.rib{position:absolute;top:0;width:58px;height:120px;background:linear-gradient(90deg,var(--rib) 0 33%,#fff 33% 45%,var(--rib) 45% 100%)}
+.rib.l{left:42px;transform:skewX(14deg)}
+.rib.r{right:42px;transform:skewX(-14deg)}
+.disc{position:absolute;left:10px;top:70px;width:180px;height:180px;border-radius:50%;background:conic-gradient(from 20deg,#ffe8a3,#d99a1e,#fff1c4,#c4850f,#ffe8a3,#d99a1e,#ffe8a3);display:grid;place-items:center;box-shadow:0 10px 24px #0007}
+.disc::before{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7d6,#f2b739 60%,#c98a12);box-shadow:inset 0 0 0 3px #a86f06aa}
+.disc b{position:relative;font-size:78px;line-height:1;animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(8deg) scale(1.06)}}
+.shine{position:absolute;left:10px;top:70px;width:180px;height:180px;border-radius:50%;overflow:hidden;pointer-events:none}
+.shine::after{content:"";position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:#ffffff70;transform:rotate(25deg);animation:sh 2.8s ease-in-out infinite}
+@keyframes sh{0%,40%{left:-60%}80%,100%{left:130%}}
+.num{position:absolute;right:6px;top:60px;width:52px;height:52px;border-radius:50%;background:var(--pink);color:var(--dk);display:grid;place-items:center;font:800 18px Unbounded,sans-serif;transform:rotate(12deg);box-shadow:0 4px 0 #0004}
+.card h2{font-size:clamp(20px,4.6vw,26px);color:var(--gold);margin:6px 0 12px}
+.card p{font-size:clamp(17px,3.8vw,20px);margin:0 0 20px;font-weight:600}
+.go{min-height:48px;padding:0 26px;border:0;border-radius:999px;background:var(--gold);color:var(--dk);font-weight:700;font-size:17px}
+.go:hover{background:#ffd774}
+.conf{position:fixed;top:-20px;width:10px;height:16px;border-radius:2px;z-index:11;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.ask{width:min(380px,100%);padding:24px;border-radius:24px;background:#08684c;text-align:center;box-shadow:0 30px 80px #0009}
+.ask p{margin:0 0 18px;font-weight:600}
+.ask .bar{justify-content:center}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="card">
+    <div class="medal" aria-hidden="true">
+      <div class="rib l"></div><div class="rib r"></div>
+      <div class="disc"><b id="me"></b></div>
+      <div class="shine"></div>
+      <div class="num" id="mn"></div>
+    </div>
+    <h2 id="mt"></h2>
+    <p id="mp"></p>
+    <button class="go" id="close" type="button">Наступна!</button>
+  </div>
+</div>
+<div class="modal" id="confirm" role="dialog" aria-modal="true">
+  <div class="ask">
+    <p>Закрити всі віконця й перемішати передбачення?</p>
+    <div class="bar"><button class="ghost" id="no" type="button">Ні</button><button class="go" id="yes" type="button">Так, з нуля</button></div>
+  </div>
+</div>
+
+<script>
+{
+const P=[
+['🎨','Орден Вічного Брендбуку','Клієнт надішле брендбук на 120 сторінок. І попросить «щось зовсім інше».'],
+['🟥','Медаль Червоної Кнопки','Тебе попросять зробити кнопку, яка «більше продає». Ти пофарбуєш її в червоний. Продажі не зміняться, але всі будуть щасливі.'],
+['📏','Орден Одного Пікселя','Ти годину сперечатимешся за 1px. Розробник зробить 3px. Ніхто не помітить. Ти помічатимеш до кінця життя.'],
+['💬','Медаль 47 Коментарів','Відкриєш файл після вихідних, а там 47 коментарів. 46 із них: «+1».'],
+['👩‍🎨','Орден «Вона Теж Дизайнерка»','Твій макет затвердить дружина директора. Бо вона «теж дизайнерка, у неї є Canva».'],
+['🖼️','Медаль Стокового Щастя','Ти знайдеш ідеальне стокове фото. Ліцензія коштуватиме як твоя зарплата.'],
+['📞','Орден «На 5 Хвилин»','«Глянь швиденько, це на 5 хвилин». Ти вийдеш з того дзвінка в лютому.'],
+['🌈','Медаль Палітри Клієнта','Клієнт обере кольори сам. Усі одразу.'],
+['🧾','Орден Безкоштовного Тестового','Тобі запропонують «невелике тестове»: редизайн усього продукту за вихідні. Безкоштовно. Для розуміння рівня.'],
+['🐌','Медаль Слайда з Ціною','Ти зробиш презентацію на 40 слайдів. Прочитають тільки слайд з ціною.'],
+['✏️','Орден Родинного Дизайнера','«Ти ж дизайнерка, намалюй листівку тітці на день народження». До завтра. Безкоштовно. І щоб красиво.'],
+['🌓','Медаль Темної Теми','Ти здаси проєкт. Через хвилину спитають: «А де темна тема?»'],
+['🧩','Орден Розірваного Компонента','Хтось зробить detach твого ідеального компонента. Ти дізнаєшся про це вже в продакшені.'],
+['🗿','Медаль «Не Відгукується»','Твою найкращу роботу року відхилять одним реченням: «Мені не відгукується».'],
+['📱','Орден Мобільної Версії','«А на телефоні ж так само буде?» — спитають за день до релізу.'],
+['🔮','Медаль Ясновидиці','Ти вгадаєш, чого хоче клієнт, з першого разу. Клієнт передумає з другого.'],
+['🧯','Орден П’ятничної Пожежі','Усі «терміново» 2027 року приходитимуть у п’ятницю о 18:47.'],
+['💼','Медаль Вічного Портфоліо','Ти нарешті оновиш портфоліо. Головним кейсом у ньому все одно лишиться проєкт 2019 року.'],
+['🍕','Орден Оплати Піцою','Знайомий запропонує зробити логотип «за піцу». Піца буде маленька. І з ананасами.'],
+['💅','Медаль «Зроби Красиво»','Найдетальніше ТЗ року складатиметься з двох слів: «зроби красиво».'],
+['💀','Орден Першої Версії','Клієнт скаже: «Давайте як у першій версії». Ти її давно видалила.'],
+['🗂️','Медаль Неназваних Шарів','У 2027 ти нарешті назвеш усі шари у Figma. Жартую. Rectangle 847 житиме вічно.'],
+['🔍','Орден «Логотип Більше»','Тебе попросять зробити логотип більшим. Шість разів. В одному проєкті. Після затвердження.'],
+['📁','Медаль final_final_v7','Твій головний файл року називатиметься final_final_v7_REAL_точно_останній. І це буде не останній.'],
+['🦄','Орден Яскравого Мінімалізму','Клієнт захоче «мінімалістично, але яскраво, сучасно, але класично». Бюджет: «за кейс у портфоліо».'],
+['🤖','Медаль Вічних Правок','AI забере твою роботу. Але повернеться по правки, бо клієнту «не відчувається».'],
+['🫠','Орден «Трохи Підправив»','Ти побачиш свій дизайн у продакшені й не впізнаєш його. Розробник «трохи підправив».'],
+['🔤','Медаль Шрифтоголіка','Вигорить усе, крім бажання купити ще один шрифт. Терміново. О третій ночі.'],
+['⏳','Орден Дедлайну на Вчора','«На вчора» остаточно стане твоєю улюбленою одиницею часу.'],
+['👩‍💻','Медаль «Щось Там Малює»','Ти вкотре поясниш мамі, ким працюєш. Вона все одно скаже знайомим, що ти «щось там малюєш у комп’ютері».']
+];
+const $=i=>document.getElementById(i);
+const KEY='medals2027d';
+let st=null;
+const fresh=()=>{const o=P.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return {order:o,open:[]}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const valid=s=>s&&Array.isArray(s.order)&&s.order.length===P.length&&Array.isArray(s.open);
+const render=()=>{
+  $('grid').innerHTML=st.order.map((p,i)=>{const o=st.open.includes(i),d=P[p];
+    return o?`<button class="door open" type="button" data-i="${i}" aria-label="Віконце ${i+1}: ${d[1]}"><small>${i+1}</small><span>${d[0]}</span><em>${d[1]}</em></button>`
+            :`<button class="door" type="button" data-i="${i}" aria-label="Відкрити віконце ${i+1}"><span>${i+1}</span></button>`}).join('');
+  $('opened').textContent=st.open.length;
+};
+const confetti=()=>{const c=['#f6c453','#ff7eb6','#fff','#2fd39b','#ffe29a'];
+  for(let k=0;k<60;k++){const e=document.createElement('i');e.className='conf';e.style.left=Math.random()*100+'vw';e.style.background=c[k%c.length];e.style.animationDuration=(1.6+Math.random()*1.8)+'s';e.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}};
+const show=i=>{const d=P[st.order[i]];$('me').textContent=d[0];$('mn').textContent=i+1;$('mt').textContent=d[1];$('mp').textContent=d[2];$('modal').classList.add('on');$('close').focus();};
+const start=data=>{
+  let s=valid(data)?data:null;
+  if(!s){try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){s=null}}
+  st=valid(s)?s:fresh();save();render();
+  window.claude?.hot?.snapshot?.(()=>st);
+};
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.door');if(!b)return;const i=+b.dataset.i;
+  if(!st.open.includes(i)){st.open.push(i);save();render();confetti();}
+  show(i);});
+$('close').addEventListener('click',()=>$('modal').classList.remove('on'));
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').classList.remove('on')});
+$('reset').addEventListener('click',()=>{$('confirm').classList.add('on');$('no').focus()});
+$('no').addEventListener('click',()=>$('confirm').classList.remove('on'));
+$('yes').addEventListener('click',()=>{st=fresh();save();render();$('confirm').classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('modal').classList.remove('on');$('confirm').classList.remove('on')}});
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
